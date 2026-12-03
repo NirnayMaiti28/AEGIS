@@ -1,0 +1,162 @@
+{
+  "experiment": "load test with saturation detection",
+  "environment": {
+    "run_id": "2026-10-01T20-20-35Z_965a",
+    "timestamp_utc": "2026-10-01T20:20:35Z",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10",
+    "cpu_count": 12,
+    "execution_mode": "simulation",
+    "seed": 42,
+    "time_scale": 0.1,
+    "git": {
+      "commit": null,
+      "branch": null,
+      "dirty": null
+    },
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "memory_total_mb": 6144,
+      "memory_free_mb": 6001,
+      "driver": "616.92",
+      "cuda_version": null
+    },
+    "config_hash": "ced2da53e345",
+    "disclaimer": "SIMULATION-mode measurements: latencies and throughput are cost-model driven, not physical GPU benchmarks. Scheduling, batching, queueing, and caching are exercised with real asyncio I/O."
+  },
+  "config": {
+    "rps_levels": [
+      "10",
+      "25",
+      "50",
+      "100"
+    ],
+    "duration_per_level_s": 3,
+    "saturation_config": {
+      "slo_ms": 2000.0,
+      "p99_slo_factor": 1.0,
+      "error_rate_threshold": 0.05,
+      "queue_growth_threshold": 10,
+      "throughput_plateau_pct": 0.05
+    }
+  },
+  "results": {
+    "levels": {
+      "10": {
+        "n": 30,
+        "failures": 0,
+        "error_rate": 0.0,
+        "wall_s": 12.54,
+        "throughput_rps": 2.4,
+        "tokens": 1383,
+        "tokens_per_s": 110.3,
+        "p50_ms": 108.54,
+        "p95_ms": 110.76,
+        "p99_ms": 125.08,
+        "mean_ms": 109.1,
+        "ttft_p50_ms": 14.2,
+        "ttft_p95_ms": 14.67,
+        "slo_ms": 2000,
+        "slo_violations": 0,
+        "status_codes": {
+          "200": 30
+        },
+        "avg_output_tokens": 46.1,
+        "queue_depth_end": 0,
+        "gpu_utilization_avg": 0.05,
+        "actual_rps": 2.4
+      },
+      "25": {
+        "n": 75,
+        "failures": 0,
+        "error_rate": 0.0,
+        "wall_s": 31.65,
+        "throughput_rps": 2.4,
+        "tokens": 3458,
+        "tokens_per_s": 109.3,
+        "p50_ms": 108.61,
+        "p95_ms": 123.98,
+        "p99_ms": 124.33,
+        "mean_ms": 109.4,
+        "ttft_p50_ms": 14.3,
+        "ttft_p95_ms": 14.68,
+        "slo_ms": 2000,
+        "slo_violations": 0,
+        "status_codes": {
+          "200": 75
+        },
+        "avg_output_tokens": 46.1,
+        "queue_depth_end": 0,
+        "gpu_utilization_avg": 0.05,
+        "actual_rps": 2.4
+      },
+      "50": {
+        "n": 150,
+        "failures": 0,
+        "error_rate": 0.0,
+        "wall_s": 63.17,
+        "throughput_rps": 2.4,
+        "tokens": 6926,
+        "tokens_per_s": 109.6,
+        "p50_ms": 108.84,
+        "p95_ms": 124.28,
+        "p99_ms": 125.02,
+        "mean_ms": 110.3,
+        "ttft_p50_ms": 14.32,
+        "ttft_p95_ms": 14.68,
+        "slo_ms": 2000,
+        "slo_violations": 0,
+        "status_codes": {
+          "200": 150
+        },
+        "avg_output_tokens": 46.2,
+        "queue_depth_end": 0,
+        "gpu_utilization_avg": 0.05,
+        "actual_rps": 2.4
+      },
+      "100": {
+        "n": 300,
+        "failures": 0,
+        "error_rate": 0.0,
+        "wall_s": 126.26,
+        "throughput_rps": 2.4,
+        "tokens": 13894,
+        "tokens_per_s": 110.0,
+        "p50_ms": 108.6,
+        "p95_ms": 124.58,
+        "p99_ms": 125.73,
+        "mean_ms": 110.4,
+        "ttft_p50_ms": 14.63,
+        "ttft_p95_ms": 15.21,
+        "slo_ms": 2000,
+        "slo_violations": 0,
+        "status_codes": {
+          "200": 300
+        },
+        "avg_output_tokens": 46.3,
+        "queue_depth_end": 0,
+        "gpu_utilization_avg": 0.05,
+        "actual_rps": 2.4
+      }
+    },
+    "saturation": {
+      "saturation_point_rps": 25.0,
+      "reason": "Throughput plateau (0.0% growth vs 150.0% target)",
+      "criteria": {
+        "slo_ms": 2000.0,
+        "p99_slo_factor": 1.0,
+        "error_rate_threshold": 0.05,
+        "queue_growth_threshold": 10,
+        "throughput_plateau_pct": 0.05
+      }
+    }
+  },
+  "graphs": [
+    "loadtest_latency.png",
+    "loadtest_throughput.png",
+    "loadtest_errors.png"
+  ],
+  "limitations": [],
+  "conclusion": ""
+}

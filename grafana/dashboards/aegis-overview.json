@@ -1,0 +1,285 @@
+{
+  "uid": "aegis-overview",
+  "title": "AEGIS \u2014 Inference Platform Overview",
+  "tags": [
+   "aegis"
+  ],
+  "timezone": "utc",
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+   {
+    "id": 1,
+    "title": "Requests/sec",
+    "type": "timeseries",
+    "gridPos": {
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "h": 8
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "reqps"
+     }
+    },
+    "targets": [
+     {
+      "expr": "sum(rate(requests_total[1m]))",
+      "legendFormat": "rps"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "P95 latency",
+    "type": "timeseries",
+    "gridPos": {
+     "x": 6,
+     "y": 0,
+     "w": 6,
+     "h": 8
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "ms"
+     }
+    },
+    "targets": [
+     {
+      "expr": "histogram_quantile(0.95, sum(rate(request_duration_ms_bucket[5m])) by (le))",
+      "legendFormat": "p95 ms"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "P99 latency",
+    "type": "timeseries",
+    "gridPos": {
+     "x": 12,
+     "y": 0,
+     "w": 6,
+     "h": 8
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "ms"
+     }
+    },
+    "targets": [
+     {
+      "expr": "histogram_quantile(0.99, sum(rate(request_duration_ms_bucket[5m])) by (le))",
+      "legendFormat": "p99 ms"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "GPU utilization",
+    "type": "timeseries",
+    "gridPos": {
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "h": 8
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "percentunit"
+     }
+    },
+    "targets": [
+     {
+      "expr": "gpu_utilization",
+      "legendFormat": "{{worker}}"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "Error rate",
+    "type": "stat",
+    "gridPos": {
+     "x": 0,
+     "y": 8,
+     "w": 6,
+     "h": 6
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "percentunit"
+     }
+    },
+    "targets": [
+     {
+      "expr": "sum(rate(requests_failed[5m])) / sum(rate(requests_total[5m]))",
+      "legendFormat": "err rate"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "title": "Queue depth",
+    "type": "timeseries",
+    "gridPos": {
+     "x": 6,
+     "y": 8,
+     "w": 6,
+     "h": 6
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "short"
+     }
+    },
+    "targets": [
+     {
+      "expr": "queue_depth",
+      "legendFormat": "depth"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "title": "Batch size",
+    "type": "timeseries",
+    "gridPos": {
+     "x": 12,
+     "y": 8,
+     "w": 6,
+     "h": 6
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "short"
+     }
+    },
+    "targets": [
+     {
+      "expr": "histogram_quantile(0.5, sum(rate(batch_size_bucket[5m])) by (le))",
+      "legendFormat": "avg-ish p50"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "title": "GPU memory used (GB)",
+    "type": "timeseries",
+    "gridPos": {
+     "x": 18,
+     "y": 8,
+     "w": 6,
+     "h": 6
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "decgbytes"
+     }
+    },
+    "targets": [
+     {
+      "expr": "gpu_memory_used_gb",
+      "legendFormat": "{{worker}}"
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "title": "Cache hit ratio",
+    "type": "stat",
+    "gridPos": {
+     "x": 0,
+     "y": 14,
+     "w": 6,
+     "h": 6
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "percentunit"
+     }
+    },
+    "targets": [
+     {
+      "expr": "sum(rate(response_cache_hits[5m]))/(sum(rate(response_cache_hits[5m]))+sum(rate(response_cache_misses[5m])))",
+      "legendFormat": "resp hit ratio"
+     },
+     {
+      "expr": "sum(rate(prefix_cache_hits[5m]))/(sum(rate(prefix_cache_hits[5m]))+sum(rate(prefix_cache_misses[5m])))",
+      "legendFormat": "prefix hit ratio"
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "title": "KV cache utilization",
+    "type": "timeseries",
+    "gridPos": {
+     "x": 6,
+     "y": 14,
+     "w": 6,
+     "h": 6
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "percentunit"
+     }
+    },
+    "targets": [
+     {
+      "expr": "kv_cache_utilization",
+      "legendFormat": "kv util"
+     }
+    ]
+   },
+   {
+    "id": 11,
+    "title": "Tokens/sec",
+    "type": "timeseries",
+    "gridPos": {
+     "x": 12,
+     "y": 14,
+     "w": 6,
+     "h": 6
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "ops"
+     }
+    },
+    "targets": [
+     {
+      "expr": "sum(rate(tokens_generated[1m]))",
+      "legendFormat": "tok/s"
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "title": "SLO violations",
+    "type": "timeseries",
+    "gridPos": {
+     "x": 18,
+     "y": 14,
+     "w": 6,
+     "h": 6
+    },
+    "fieldConfig": {
+     "defaults": {
+      "unit": "ops"
+     }
+    },
+    "targets": [
+     {
+      "expr": "sum(rate(slo_violations[5m])) by (stage)",
+      "legendFormat": "{{stage}}"
+     }
+    ]
+   }
+  ],
+  "time": {
+   "from": "now-15m",
+   "to": "now"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "experiment": "backpressure and admission control",
+  "environment": {
+    "run_id": "2026-10-03T19-31-12Z_5f28",
+    "timestamp_utc": "2026-10-03T19:31:12Z",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.7",
+    "cpu_count": 12,
+    "execution_mode": "simulation",
+    "seed": 42,
+    "time_scale": 0.1,
+    "git": {
+      "commit": null,
+      "branch": null,
+      "dirty": null
+    },
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "memory_total_mb": 6144,
+      "memory_free_mb": 6001,
+      "driver": "616.92",
+      "cuda_version": null
+    },
+    "config_hash": "11040e96a9cc",
+    "disclaimer": "SIMULATION-mode measurements: latencies and throughput are cost-model driven, not physical GPU benchmarks. Scheduling, batching, queueing, and caching are exercised with real asyncio I/O."
+  },
+  "config": {
+    "queue_max_depth": 20,
+    "overload_requests": 60,
+    "slo_ms": 500
+  },
+  "results": {
+    "normal_phase": {
+      "n": 15,
+      "failures": 0,
+      "error_rate": 0.0,
+      "wall_s": 4.32,
+      "throughput_rps": 3.5,
+      "tokens": 693,
+      "tokens_per_s": 160.5,
+      "p50_ms": 245.45,
+      "p95_ms": 249.9,
+      "p99_ms": 249.9,
+      "mean_ms": 240.9,
+      "ttft_p50_ms": 52.6,
+      "ttft_p95_ms": 54.12,
+      "slo_ms": 60000,
+      "slo_violations": 0,
+      "status_codes": {
+        "200": 15
+      },
+      "avg_output_tokens": 46.2
+    },
+    "overload_phase": {
+      "n": 60,
+      "failures": 0,
+      "error_rate": 0.0,
+      "wall_s": 8.22,
+      "throughput_rps": 7.3,
+      "tokens": 2765,
+      "tokens_per_s": 336.6,
+      "p50_ms": 92.96,
+      "p95_ms": 109.75,
+      "p99_ms": 110.26,
+      "mean_ms": 99.0,
+      "ttft_p50_ms": 12.77,
+      "ttft_p95_ms": 13.09,
+      "slo_ms": 500,
+      "slo_violations": 0,
+      "status_codes": {
+        "200": 60
+      },
+      "avg_output_tokens": 46.1
+    },
+    "recovery_phase": {
+      "n": 15,
+      "failures": 0,
+      "error_rate": 0.0,
+      "wall_s": 4.13,
+      "throughput_rps": 3.6,
+      "tokens": 684,
+      "tokens_per_s": 165.8,
+      "p50_ms": 245.22,
+      "p95_ms": 249.96,
+      "p99_ms": 249.96,
+      "mean_ms": 240.6,
+      "ttft_p50_ms": 53.97,
+      "ttft_p95_ms": 57.48,
+      "slo_ms": 60000,
+      "slo_violations": 0,
+      "status_codes": {
+        "200": 15
+      },
+      "avg_output_tokens": 45.6
+    },
+    "overview_post_test": {
+      "mode": "simulation",
+      "requests_total": 90.0,
+      "requests_per_s": 5.39,
+      "requests_failed": 0,
+      "error_rate": 0.0,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null,
+      "p99_latency_ms": null,
+      "gpu_utilization_avg": 0.05,
+      "cache_hit_rate": 0.0,
+      "prefix_cache_hit_rate": 0.0,
+      "slo_compliance": 1.0,
+      "queue_depth": 0,
+      "tokens_generated": 4142.0,
+      "healthy_workers": 3,
+      "total_workers": 3,
+      "honesty_note": "simulation mode: latencies/throughput are cost-model driven, not physical GPU measurements"
+    },
+    "analysis": {
+      "rejections_during_overload": 0,
+      "error_rate_during_overload": 0.0,
+      "system_recovered": true,
+      "queue_depth_end": 0
+    }
+  },
+  "graphs": [],
+  "limitations": [],
+  "conclusion": ""
+}

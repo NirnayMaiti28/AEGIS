@@ -1,0 +1,25 @@
+# Model registry. quality_score: relative internal eval score (0-1).
+# decode_tps_single omitted -> derived from calibrated cost model (220/P * quant_speedup).
+models:
+  llama-3.2-3b:
+    family: llama
+    parameter_size_b: 3
+    quality_score: 0.72
+    profiles:
+      - {quantization: INT4}
+      - {quantization: INT8}
+      - {quantization: FP16}
+  mistral-7b:
+    family: mistral
+    parameter_size_b: 7
+    quality_score: 0.84
+    profiles:
+      - {quantization: INT4}
+      - {quantization: INT8}
+      - {quantization: FP16}
+  llama-3.1-8b:
+    family: llama
+    parameter_size_b: 8
+    quality_score: 0.92
+    profiles:
+      - {quantization: FP16}

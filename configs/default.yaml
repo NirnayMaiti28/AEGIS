@@ -1,0 +1,38 @@
+execution_mode: simulation   # gpu | cpu | simulation (AEGIS_EXECUTION_MODE overrides)
+seed: 42
+time_scale: 1.0              # simulation: real_sleep = model_time * time_scale
+router:
+  weights: {quality: 1.0, latency: 1.0, cost: 0.4, load: 0.6}
+scheduler:
+  policy: slo                # fifo | priority | slo
+  aging_factor: 0.5
+  slo_urgency_weight: 2.0
+queue:
+  max_depth: 100
+  rejection_policy: load_shed
+batching:
+  max_batch_size: 8
+  max_wait_ms: 20
+  max_tokens: 4096
+rate_limit:
+  requests_per_s: 200
+  tokens_per_s: 200000
+  max_concurrent: 128
+caches:
+  response: {max_entries: 512, ttl_s: 300, redis_url: null}
+  prefix: {max_entries: 256}
+  kv: {num_blocks: 512, block_size_tokens: 16}
+workers:
+  - {worker_id: gpu-01, gpu_type: "RTX 3050 6GB (simulated)", vram_total_gb: 6,
+     supports: ["llama-3.2-3b:INT4", "llama-3.2-3b:INT8", "mistral-7b:INT4"]}
+  - {worker_id: gpu-02, gpu_type: "RTX 3050 6GB (simulated)", vram_total_gb: 6,
+     supports: ["llama-3.2-3b:INT4", "llama-3.2-3b:INT8", "mistral-7b:INT4"]}
+  - {worker_id: gpu-03, gpu_type: "L4 24GB (simulated)", vram_total_gb: 24,
+     supports: ["llama-3.1-8b:FP16", "mistral-7b:FP16", "mistral-7b:INT8",
+                "mistral-7b:INT4", "llama-3.2-3b:FP16", "llama-3.2-3b:INT4"]}
+security:
+  api_key: "dev-aegis-key"   # override via AEGIS_API_KEY env var; never commit real keys
+  cors_origins: ["*"]
+timeouts:
+  request_timeout_ms: 15000
+  heartbeat_timeout_s: 15

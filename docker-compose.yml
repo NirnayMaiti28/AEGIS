@@ -1,0 +1,26 @@
+services:
+  gateway:
+    build: {context: ., dockerfile: docker/Dockerfile}
+    ports: ["8000:8000"]
+    environment:
+      AEGIS_EXECUTION_MODE: ${AEGIS_EXECUTION_MODE:-simulation}
+      AEGIS_API_KEY: ${AEGIS_API_KEY:-dev-aegis-key}
+      AEGIS_DATABASE_URL: postgresql://aegis:aegis@postgres:5432/aegis
+    depends_on: [redis, postgres]
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"], interval: 10s, timeout: 3s, retries: 5}
+  redis:
+    image: redis:7-alpine
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 10s, timeout: 3s, retries: 5}
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: aegis, POSTGRES_PASSWORD: aegis, POSTGRES_DB: aegis}
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    volumes: ["./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml"]
+    ports: ["9090:9090"]
+  grafana:
+    image: grafana/grafana:11.0.0
+    ports: ["3000:3000"]
+    environment: {GF_SECURITY_ADMIN_PASSWORD: aegis, GF_USERS_ALLOW_SIGN_UP: "false"}
+    volumes: ["./grafana/dashboards:/var/lib/grafana/dashboards",
+              "./grafana/provisioning:/etc/grafana/provisioning"]

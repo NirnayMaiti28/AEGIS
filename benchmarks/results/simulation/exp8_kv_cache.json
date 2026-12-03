@@ -1,0 +1,200 @@
+{
+  "experiment": "KV cache stress test",
+  "environment": {
+    "run_id": "2026-10-03T19-31-13Z_d10c",
+    "timestamp_utc": "2026-10-03T19:31:13Z",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.7",
+    "cpu_count": 12,
+    "execution_mode": "simulation",
+    "seed": 42,
+    "time_scale": 0.1,
+    "git": {
+      "commit": null,
+      "branch": null,
+      "dirty": null
+    },
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "memory_total_mb": 6144,
+      "memory_free_mb": 6001,
+      "driver": "616.92",
+      "cuda_version": null
+    },
+    "config_hash": "b83a96f4ed82",
+    "disclaimer": "SIMULATION-mode measurements: latencies and throughput are cost-model driven, not physical GPU benchmarks. Scheduling, batching, queueing, and caching are exercised with real asyncio I/O."
+  },
+  "config": {
+    "num_blocks": 16,
+    "block_size_tokens": 16
+  },
+  "results": {
+    "events": [
+      {
+        "action": "allocate",
+        "seq": "seq-0",
+        "blocks": 2,
+        "util": 0.125
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-1",
+        "blocks": 2,
+        "util": 0.25
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-2",
+        "blocks": 2,
+        "util": 0.375
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-3",
+        "blocks": 2,
+        "util": 0.5
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-4",
+        "blocks": 2,
+        "util": 0.625
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-5",
+        "blocks": 2,
+        "util": 0.75
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-6",
+        "blocks": 2,
+        "util": 0.875
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-7",
+        "blocks": 2,
+        "util": 1.0
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-8",
+        "blocks": 2,
+        "util": 1.0
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-9",
+        "blocks": 2,
+        "util": 1.0
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-10",
+        "blocks": 2,
+        "util": 1.0
+      },
+      {
+        "action": "allocate",
+        "seq": "seq-11",
+        "blocks": 2,
+        "util": 1.0
+      },
+      {
+        "action": "release",
+        "seq": "seq-0",
+        "freed": 0,
+        "util": 1.0
+      },
+      {
+        "action": "release",
+        "seq": "seq-1",
+        "freed": 0,
+        "util": 1.0
+      },
+      {
+        "action": "release",
+        "seq": "seq-2",
+        "freed": 0,
+        "util": 1.0
+      },
+      {
+        "action": "release",
+        "seq": "seq-3",
+        "freed": 0,
+        "util": 1.0
+      },
+      {
+        "action": "allocate_large",
+        "seq": "big-seq",
+        "blocks": 5,
+        "util": 1.0
+      }
+    ],
+    "snapshots": {
+      "at_full_load": {
+        "total_blocks": 16,
+        "free_blocks": 0,
+        "used_blocks": 16,
+        "block_size_tokens": 16,
+        "utilization": 1.0,
+        "internal_fragmentation": 0.375,
+        "hits": 0,
+        "misses": 0,
+        "evictions": 8,
+        "allocations": 24,
+        "releases": 0,
+        "oom_events": 0
+      },
+      "after_partial_release": {
+        "total_blocks": 16,
+        "free_blocks": 0,
+        "used_blocks": 16,
+        "block_size_tokens": 16,
+        "utilization": 1.0,
+        "internal_fragmentation": 0.375,
+        "hits": 0,
+        "misses": 0,
+        "evictions": 8,
+        "allocations": 24,
+        "releases": 0,
+        "oom_events": 0
+      },
+      "after_large_allocation": {
+        "total_blocks": 16,
+        "free_blocks": 0,
+        "used_blocks": 16,
+        "block_size_tokens": 16,
+        "utilization": 1.0,
+        "internal_fragmentation": 0.2812,
+        "hits": 0,
+        "misses": 0,
+        "evictions": 13,
+        "allocations": 29,
+        "releases": 0,
+        "oom_events": 0
+      }
+    },
+    "fragmentation_at_full_load": 0.375,
+    "final_stats": {
+      "total_blocks": 16,
+      "free_blocks": 0,
+      "used_blocks": 16,
+      "block_size_tokens": 16,
+      "utilization": 1.0,
+      "internal_fragmentation": 0.2812,
+      "hits": 0,
+      "misses": 0,
+      "evictions": 13,
+      "allocations": 29,
+      "releases": 0,
+      "oom_events": 0
+    }
+  },
+  "graphs": [],
+  "limitations": [],
+  "conclusion": ""
+}

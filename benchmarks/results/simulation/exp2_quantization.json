@@ -1,0 +1,105 @@
+{
+  "experiment": "FP16 vs INT8 vs INT4",
+  "environment": {
+    "run_id": "2026-10-03T19-29-27Z_f37c",
+    "timestamp_utc": "2026-10-03T19:29:27Z",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.7",
+    "cpu_count": 12,
+    "execution_mode": "simulation",
+    "seed": 42,
+    "time_scale": 0.1,
+    "git": {
+      "commit": null,
+      "branch": null,
+      "dirty": null
+    },
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "memory_total_mb": 6144,
+      "memory_free_mb": 6001,
+      "driver": "616.92",
+      "cuda_version": null
+    },
+    "config_hash": "6cfb08e850e0",
+    "disclaimer": "SIMULATION-mode measurements: latencies and throughput are cost-model driven, not physical GPU benchmarks. Scheduling, batching, queueing, and caching are exercised with real asyncio I/O."
+  },
+  "config": {
+    "model": "mistral-7b",
+    "requests": 40
+  },
+  "results": {
+    "FP16": {
+      "n": 40,
+      "failures": 0,
+      "error_rate": 0.0,
+      "wall_s": 2.46,
+      "throughput_rps": 16.3,
+      "tokens": 3720,
+      "tokens_per_s": 1514.7,
+      "p50_ms": 0.15,
+      "p95_ms": 49.87,
+      "p99_ms": 370.01,
+      "mean_ms": 10.7,
+      "ttft_p50_ms": 115.72,
+      "ttft_p95_ms": 115.72,
+      "slo_ms": 60000,
+      "slo_violations": 0,
+      "status_codes": {
+        "200": 40
+      },
+      "avg_output_tokens": 93,
+      "vram_gb": 16.1
+    },
+    "INT8": {
+      "n": 40,
+      "failures": 0,
+      "error_rate": 0.0,
+      "wall_s": 2.56,
+      "throughput_rps": 15.6,
+      "tokens": 3720,
+      "tokens_per_s": 1454.3,
+      "p50_ms": 0.18,
+      "p95_ms": 0.65,
+      "p99_ms": 231.73,
+      "mean_ms": 6.0,
+      "ttft_p50_ms": 74.07,
+      "ttft_p95_ms": 74.07,
+      "slo_ms": 60000,
+      "slo_violations": 0,
+      "status_codes": {
+        "200": 40
+      },
+      "avg_output_tokens": 93,
+      "vram_gb": 8.05
+    },
+    "INT4": {
+      "n": 40,
+      "failures": 0,
+      "error_rate": 0.0,
+      "wall_s": 2.21,
+      "throughput_rps": 18.1,
+      "tokens": 3720,
+      "tokens_per_s": 1684.7,
+      "p50_ms": 0.18,
+      "p95_ms": 0.41,
+      "p99_ms": 202.94,
+      "mean_ms": 5.3,
+      "ttft_p50_ms": 55.24,
+      "ttft_p95_ms": 55.24,
+      "slo_ms": 60000,
+      "slo_violations": 0,
+      "status_codes": {
+        "200": 40
+      },
+      "avg_output_tokens": 93,
+      "vram_gb": 4.02
+    }
+  },
+  "graphs": [
+    "exp2_quantization.png"
+  ],
+  "limitations": [],
+  "conclusion": ""
+}
